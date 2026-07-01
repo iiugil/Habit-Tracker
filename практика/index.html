@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habit Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="strawberry-bg"></div>
+  <div class="blackberry-bg"></div>
+  <div class="container"></div>
+  <div id="authPage">
+    <section class="card auth-card">
+      <h1>🐱 Habit Tracker</h1>
+      <p>Войди в аккаунт и продолжай прокачивать своего кота-героя.</p>
+
+      <div class="auth-form">
+        <input type="text" id="username" placeholder="Логин героя">
+        <input type="password" id="password" placeholder="Пароль">
+
+        <button id="loginBtn">Войти</button>
+        <button id="registerBtn">Создать аккаунт</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="app" style="display:none;">
+    <div class="container">
+      <section class="hero">
+        <div class="header-wrapper" style="display: flex; justify-content: space-between; align-items: center;">
+          <h1>Трекер привычек</h1>
+          <button id="themeToggle" class="btn-theme-mini">
+            <span class="icon-light">☀️</span>
+            <span class="icon-dark">🌙</span>
+          </button>
+        </div>
+        <p>Выполняй квесты, получай XP, прокачивай кота-героя и собирай серию побед.</p>
+      </section>
+
+      <div class="grid">
+        <section class="card pet-box">
+          <h2>Персонаж</h2>
+
+          <div id="pet" class="pet pet-idle" aria-label="Персонаж кот">
+            <img id="petImage" src="assets/cat-idle.png" alt="Кот-герой">
+          </div>
+
+          <div class="pet-name">Кот-герой</div>
+          <div id="petMood" class="pet-mood">Я жду, когда ты добавишь новую привычку...</div>
+        </section>
+
+        <section class="card">
+          <h2>Профиль героя</h2>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>Имя:</strong>
+              <span id="playerName">Игрок</span>
+            </div>
+
+            <div class="stat">
+              <strong>Уровень:</strong>
+              <span id="level">1</span>
+            </div>
+
+            <div class="stat">
+              <strong>XP:</strong>
+              <span><span id="xp">0</span> / <span id="nextXp">100</span></span>
+            </div>
+
+            <div class="stat">
+              <strong>Серия:</strong>
+              <span id="streak">0 дней</span>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <label for="xpBar">Прогресс до следующего уровня</label>
+            <progress id="xpBar" value="0" max="100"></progress>
+          </div>
+
+          <p class="small-text">
+            Лучший результат: <span id="bestStreak">0</span> дней
+          </p>
+
+          <div class="rank-container">
+            <strong class="rank-label">Звание:</strong>
+            <span id="rankName" class="rank-value">Новичок</span>
+          </div>
+
+          <button class="logout-btn">Выйти из аккаунта</button>
+        </section>
+
+        <section class="card">
+          <h2>Ежедневные квесты</h2>
+
+          <form class="quest-form" id="questForm">
+            <input type="text" id="newQuest" placeholder="Например: 20 минут чтения" required>
+            <input type="time" id="questTimeStart" placeholder="Время (опционально)">
+            <input type="number" id="questDuration" placeholder="Мин" min="1" max="180" style="width: 60px;">
+            <button type="submit">Добавить</button>
+          </form>
+
+          <div class="quest-list" id="questList"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="rankModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <h2>Поздравляем!</h2>
+      <p id="rankMessage">Ты достиг нового уровня и получил звание!</p>
+      <button onclick="closeModal()">Круто!</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>
